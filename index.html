@@ -1,62 +1,252 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<style>
-    #snake1{
-        width: 200px;
-        position: absolute;
-        margin-top: 0px;
-        margin-left: 200px;
-    }
-    #snake2{
-        width: 200px;
-        position: absolute;
-        margin-top: 0px;
-        margin-left: 550px;
-    }
-</style>
-<body style="margin: 0 auto;" onkeypress="myFunc(event)">
-    <div
-        style="
-        width: 50%;
-        background-image: url(mod2.png);
-        background-size: contain;
-        height: 1500px;"
-        >
-        <img id="snake1" src="snake1.png">
-        <img id="snake2" src="snake2.png">
-    </div>
-    <script>
-        let snake1=document.getElementById("snake1");
-        let snake2=document.getElementById("snake2");
-        let top1 = 0
-        let top2 = 0
-        function myFunc(event){
-            if(event.key == "a"){
-                top1 += 50;
-                snake1.style.marginTop = top1 + "px";
-            } else if (event.key == "d"){
-                top2 += 50;
-                snake2.style.marginTop = top2 + "px"
-            }
-            if (top1 > 750){
-                alert("1-р Могой хожлоо");
-                snake1.style.marginTop = 0 + "px";
-                snake2.style.marginTop = 0 + "px";
-                top1 = 0
-                top2 = 0
-            } else if (top2 > 750){
-                alert("2-р Могой хожлоо")
-                snake1.style.marginTop = 0 + "px";
-                snake2.style.marginTop = 0 + "px";
-                top1 = 0
-                top2 = 0
-            }
+    <title>CSNEWS - CS2 News</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #15171b;
+            color: white;
+            font-family: Arial, sans-serif;
         }
+
+        header {
+            background-color: #101216;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e63946;
+        }
+
+        nav {
+            background-color: #252a32;
+        }
+
+        .nav-link {
+            color: white !important;
+        }
+
+        .nav-link:hover {
+            color: #e63946 !important;
+        }
+
+        .welcome {
+            background-color: #252a32;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .welcome h2 {
+            color: #e63946;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            border-left: 5px solid #e63946;
+            padding-left: 12px;
+            margin: 35px 0 20px;
+        }
+
+        .news-card {
+            background-color: #252a32;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-content p {
+            color: #aaa;
+        }
+
+        .btn-news {
+            background-color: #e63946;
+            color: white;
+        }
+
+        .btn-news:hover {
+            background-color: #b92330;
+            color: white;
+        }
+
+        footer {
+            background-color: #101216;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">CS<span>NEWS</span></h1>
+            <p>Counter-Strike 2 мэдээллийн сайт</p>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">HOME</a>
+
+            <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="news.html">Мэдээ</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="tournaments.html">Тэмцээн</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="teams.html">Багууд</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="players.html">Тоглогчид</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="videos.html">Видео</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Бидний тухай</a>
+                    </li>
+
+                </ul>
+
+                <a href="login.html" class="btn btn-outline-light">
+                    Нэвтрэх
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>CS2 WORLD NEWS</h2>
+
+            <p>
+                Counter-Strike 2 ертөнцийн хамгийн сүүлийн үеийн
+                мэдээ, мэдээлэл
+            </p>
+
+            <h5 id="date"></h5>
+        </div>
+
+        <h3 class="section-title">ОНЦЛОХ МЭДЭЭ</h3>
+
+        <div class="row">
+
+            <div class="col-md-8">
+                <div class="news-card">
+
+                    <img src="https://placehold.co/900x450/252a32/ffffff?text=CS2+NEWS"
+                    alt="CS2 News">
+
+                    <div class="news-content">
+
+                        <span class="text-danger">CS2 NEWS</span>
+
+                        <h3>Counter-Strike 2 мэдээ</h3>
+
+                        <p>
+                            CS2-ийн дэлхийн тэмцээнүүд,
+                            шилдэг багууд болон тоглогчдын
+                            талаарх мэдээллийг эндээс аваарай.
+                        </p>
+
+                        <a href="news.html" class="btn btn-news">
+                            Дэлгэрэнгүй
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="news-card news-content">
+                    <h4>Тэмцээнүүд</h4>
+                    <p>Олон улсын CS2 тэмцээнүүдийн мэдээлэл.</p>
+                    <a href="tournaments.html">Дэлгэрэнгүй →</a>
+                </div>
+
+                <div class="news-card news-content">
+                    <h4>Багууд</h4>
+                    <p>Дэлхийн шилдэг CS2 багууд.</p>
+                    <a href="teams.html">Дэлгэрэнгүй →</a>
+                </div>
+
+                <div class="news-card news-content">
+                    <h4>Тоглогчид</h4>
+                    <p>Алдартай тоглогчдын мэдээлэл.</p>
+                    <a href="players.html">Дэлгэрэнгүй →</a>
+                </div>
+
+            </div>
+        </div>
+
+    <footer>
+        <h4>CSNEWS</h4>
+        <p>Counter-Strike 2 News Website</p>
+        <p>© 2026 CSNEWS. All rights reserved.</p>
+    </footer>
+
+    <script>
+
+        // Өнөөдрийн огноог харуулах
+        let today = new Date();
+
+        document.getElementById("date").innerHTML =
+            "Өнөөдөр: " + today.toLocaleDateString("mn-MN");
+
     </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
