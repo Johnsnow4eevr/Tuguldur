@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -6,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSNEWS - Мэдээ</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -14,6 +14,7 @@
             background-color: #10141c;
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
         .navbar {
@@ -21,17 +22,82 @@
         }
 
         .navbar-brand {
-            color: #ff4141;
+            color: #ff4141 !important;
             font-size: 25px;
             font-weight: bold;
         }
 
         .nav-link {
-            color: white;
+            color: white !important;
         }
 
         .nav-link:hover {
-            color: #ff4141;
+            color: #ff4141 !important;
+        }
+
+        /* ШИНЭ ЖИЛИЙН HERO */
+        .newyear-banner {
+            background: linear-gradient(135deg, #172c31, #1b2330, #43202b);
+            border: 1px solid #b99b55;
+            border-radius: 12px;
+            padding: 35px 20px;
+            margin-top: 30px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .newyear-banner h2 {
+            color: #ffdf8a;
+            font-weight: bold;
+            animation: titleMove 3s ease-in-out infinite;
+        }
+
+        .newyear-banner p {
+            color: #ddd;
+        }
+
+        .holiday-title {
+            color: #ffdf8a;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @keyframes titleMove {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* COUNTDOWN */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid #b99b55;
+            border-radius: 8px;
+            padding: 10px 15px;
+            min-width: 70px;
+        }
+
+        .time-box h4 {
+            color: #ffdf8a;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .time-box small {
+            color: #ddd;
         }
 
         .page-title {
@@ -40,6 +106,7 @@
             margin-bottom: 25px;
         }
 
+        /* NEWS CARD */
         .news-card {
             background-color: #1b2330;
             border-radius: 10px;
@@ -50,7 +117,8 @@
         }
 
         .news-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(255, 65, 65, 0.2);
         }
 
         .news-card img {
@@ -83,12 +151,16 @@
             border: none;
             padding: 8px 15px;
             border-radius: 5px;
+            transition: 0.3s;
         }
 
         .read-btn:hover {
             background-color: #d92d2d;
+            color: white;
+            transform: scale(1.05);
         }
 
+        /* SEARCH */
         .search-box {
             background-color: #1b2330;
             color: white;
@@ -106,7 +178,7 @@
             color: #aaa;
         }
 
-        /* Дэлгэрэнгүй мэдээ */
+        /* DETAIL */
         .detail-card {
             background-color: #1b2330;
             border-radius: 10px;
@@ -131,10 +203,33 @@
         .detail-card p {
             color: #b7bdc8;
             line-height: 1.8;
+            white-space: pre-line;
         }
 
         .detail-date {
             color: #888 !important;
+        }
+
+        /* SNOW */
+        .snowflake {
+            position: fixed;
+            top: -25px;
+            color: white;
+            pointer-events: none;
+            z-index: 9999;
+            animation: snowfall linear forwards;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.1;
+            }
         }
 
         footer {
@@ -144,14 +239,28 @@
             margin-top: 40px;
             color: #aaa;
         }
+
+        @media (max-width: 576px) {
+            .newyear-banner h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
+
             <a class="navbar-brand" href="index.html">CSNEWS</a>
 
             <button class="navbar-toggler" type="button"
@@ -166,121 +275,203 @@
                     <li class="nav-item"><a class="nav-link" href="tournaments.html">Тэмцээн</a></li>
                     <li class="nav-item"><a class="nav-link" href="teams.html">Багууд</a></li>
                     <li class="nav-item"><a class="nav-link" href="players.html">Тоглогчид</a></li>
+                    <li class="nav-item"><a class="nav-link" href="video.html">Видео</a></li>
                     <li class="nav-item"><a class="nav-link" href="login.html">Нэвтрэх</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- News section -->
-    <div class="container" id="newsSection">
 
-        <h2 class="page-title">CS2 Мэдээ</h2>
+    <!-- MAIN CONTAINER -->
+    <div class="container">
 
-        <!-- Search -->
-        <div class="row mb-4">
-            <div class="col-md-6">
-                <input type="text" id="searchInput"
-                    class="form-control search-box"
-                    placeholder="Мэдээ хайх...">
+        <!-- NEW YEAR BANNER -->
+        <div class="newyear-banner">
+
+            <div class="holiday-title">
+                🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 🎄
+            </div>
+
+            <h2 class="mt-3">CSNEWS WINTER EDITION</h2>
+
+            <p>
+                Шинэ жилийн баярын уур амьсгалтай хамт
+                CS2-ийн хамгийн сонирхолтой мэдээллүүд!
+            </p>
+
+            <h5 style="color:#ffdf8a;">
+                🎆 2027 он хүртэл:
+            </h5>
+
+            <div class="countdown">
+
+                <div class="time-box">
+                    <h4 id="days">00</h4>
+                    <small>Өдөр</small>
+                </div>
+
+                <div class="time-box">
+                    <h4 id="hours">00</h4>
+                    <small>Цаг</small>
+                </div>
+
+                <div class="time-box">
+                    <h4 id="minutes">00</h4>
+                    <small>Минут</small>
+                </div>
+
+                <div class="time-box">
+                    <h4 id="seconds">00</h4>
+                    <small>Секунд</small>
+                </div>
+
+            </div>
+
+            <p class="mt-3 mb-0" id="holidayDate"></p>
+
+        </div>
+
+
+        <!-- NEWS SECTION -->
+        <div id="newsSection">
+
+            <h2 class="page-title">CS2 Мэдээ</h2>
+
+            <!-- SEARCH -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <input type="text" id="searchInput"
+                        class="form-control search-box"
+                        placeholder="Мэдээ хайх...">
+                </div>
+            </div>
+
+            <!-- NEWS CARDS -->
+            <div class="row" id="newsList">
+
+                <!-- NEWS 1 -->
+                <div class="col-md-4 news-item">
+                    <div class="news-card">
+
+                        <img src="https://placehold.co/600x350/252d3a/ffffff?text=CS2+Tournament"
+                            alt="CS2 тэмцээн">
+
+                        <div class="news-content">
+
+                            <span class="category">ТЭМЦЭЭН</span>
+
+                            <h5>CS2 тэмцээнүүдийн шинэ улирал</h5>
+
+                            <p>
+                                Counter-Strike 2-ийн олон улсын тэмцээнүүдийн талаар мэдээлэл.
+                            </p>
+
+                            <button class="read-btn"
+                                onclick="readNews(0)">
+                                Дэлгэрэнгүй
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- NEWS 2 -->
+                <div class="col-md-4 news-item">
+                    <div class="news-card">
+
+                        <img src="https://placehold.co/600x350/252d3a/ffffff?text=Team+News"
+                            alt="Багийн мэдээ">
+
+                        <div class="news-content">
+
+                            <span class="category">БАГИЙН МЭДЭЭ</span>
+
+                            <h5>Мэргэжлийн багуудын шинэ бүрэлдэхүүн</h5>
+
+                            <p>
+                                CS2-ийн мэргэжлийн багуудын бүрэлдэхүүний өөрчлөлт.
+                            </p>
+
+                            <button class="read-btn"
+                                onclick="readNews(1)">
+                                Дэлгэрэнгүй
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- NEWS 3 -->
+                <div class="col-md-4 news-item">
+                    <div class="news-card">
+
+                        <img src="https://placehold.co/600x350/252d3a/ffffff?text=Game+Update"
+                            alt="Тоглоомын шинэчлэлт">
+
+                        <div class="news-content">
+
+                            <span class="category">ШИНЭЧЛЭЛТ</span>
+
+                            <h5>Counter-Strike 2-ийн шинэчлэлт</h5>
+
+                            <p>
+                                Тоглоомын шинэ боломжууд болон өөрчлөлтүүдийн тухай.
+                            </p>
+
+                            <button class="read-btn"
+                                onclick="readNews(2)">
+                                Дэлгэрэнгүй
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <!-- News cards -->
-        <div class="row" id="newsList">
 
-            <!-- News 1 -->
-            <div class="col-md-4 news-item">
-                <div class="news-card">
-                    <img src="https://placehold.co/600x350/252d3a/ffffff?text=CS2+Tournament" alt="CS2 тэмцээн">
+        <!-- NEWS DETAIL -->
+        <div class="container" id="detailSection" style="display:none;">
 
-                    <div class="news-content">
-                        <span class="category">ТЭМЦЭЭН</span>
-                        <h5>CS2 тэмцээнүүдийн шинэ улирал</h5>
+            <button class="read-btn mt-4" onclick="closeNews()">
+                ← Буцах
+            </button>
 
-                        <p>Counter-Strike 2-ийн олон улсын тэмцээнүүдийн талаар мэдээлэл.</p>
+            <div class="detail-card">
 
-                        <button class="read-btn"
-                            onclick="readNews(0)">
-                            Дэлгэрэнгүй
-                        </button>
-                    </div>
-                </div>
+                <span class="category" id="detailCategory"></span>
+
+                <h2 id="detailTitle"></h2>
+
+                <p class="detail-date" id="detailDate"></p>
+
+                <img id="detailImage" src="" alt="Мэдээний зураг">
+
+                <h4>Мэдээний дэлгэрэнгүй</h4>
+
+                <p id="detailContent"></p>
+
             </div>
-
-            <!-- News 2 -->
-            <div class="col-md-4 news-item">
-                <div class="news-card">
-                    <img src="https://placehold.co/600x350/252d3a/ffffff?text=Team+News" alt="Багийн мэдээ">
-
-                    <div class="news-content">
-                        <span class="category">БАГИЙН МЭДЭЭ</span>
-                        <h5>Мэргэжлийн багуудын шинэ бүрэлдэхүүн</h5>
-
-                        <p>CS2-ийн мэргэжлийн багуудын бүрэлдэхүүний өөрчлөлт.</p>
-
-                        <button class="read-btn"
-                            onclick="readNews(1)">
-                            Дэлгэрэнгүй
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- News 3 -->
-            <div class="col-md-4 news-item">
-                <div class="news-card">
-                    <img src="https://placehold.co/600x350/252d3a/ffffff?text=Game+Update" alt="Тоглоомын шинэчлэлт">
-
-                    <div class="news-content">
-                        <span class="category">ШИНЭЧЛЭЛТ</span>
-                        <h5>Counter-Strike 2-ийн шинэчлэлт</h5>
-
-                        <p>Тоглоомын шинэ боломжууд болон өөрчлөлтүүдийн тухай.</p>
-
-                        <button class="read-btn"
-                            onclick="readNews(2)">
-                            Дэлгэрэнгүй
-                        </button>
-                    </div>
-                </div>
-            </div>
-
         </div>
+
     </div>
 
-    <!-- News detail section -->
-    <div class="container" id="detailSection" style="display: none;">
 
-        <button class="read-btn mt-4" onclick="closeNews()">
-            ← Буцах
-        </button>
-
-        <div class="detail-card">
-
-            <span class="category" id="detailCategory"></span>
-
-            <h2 id="detailTitle"></h2>
-
-            <p class="detail-date" id="detailDate"></p>
-
-            <img id="detailImage" src="" alt="Мэдээний зураг">
-
-            <h4>Мэдээний дэлгэрэнгүй</h4>
-
-            <p id="detailContent"></p>
-
-        </div>
-    </div>
-
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
+        <h5>CSNEWS</h5>
         <p>© 2026 CSNEWS | Counter-Strike 2 мэдээллийн сайт</p>
+        <p>🎄 Happy New Year 2027 🎄</p>
     </footer>
+
 
     <script>
 
-        // Мэдээнүүдийн мэдээлэл
+        // МЭДЭЭНИЙ МЭДЭЭЛЭЛ
         const newsData = [
 
             {
@@ -289,13 +480,13 @@
                 image: "691491b8d25c0624331125.jpg",
                 date: "2026 оны 12-р сарын 14",
                 content: `The StarLadder Budapest Major took place from November 24 to December 14, 2025, in Budapest, Hungary, with Team Vitality winning the $1,250,000 championship. Today, December 13, 2026, the tournament is back in CS2 headlines as a one-year callback ahead of the December 2026 Singapore Major grand final between Natus Vincere and FURIA.
-                
-                            Latest & Notable Headlines
 
-                                • One-Year Callback: CS2 coverage on December 13, 2026, highlighted NAVI's elimination of FURIA at the 2025 Budapest Major ahead of the two teams meeting in the December 2026 Singapore Major grand final.
-                                • Champions & MVP: Team Vitality defeated FaZe Clan 3–1 in the grand final for $500,000, earning back-to-back Major titles and a third Major MVP award for ZywOo.
-                                • First Best-of-Five Major Final: Organized by StarLadder across MTK Sportpark (stages 1–3) and MVM Dome (playoffs), the event introduced a best-of-five grand final format for the first time in Counter-Strike Major history.
-                                • Notable Placements: Team Spirit and Natus Vincere tied for 3rd–4th ($80,000 each), while The MongolZ, Team Falcons, MOUZ, and FURIA finished 5th–8th ($45,000 each).`
+Latest & Notable Headlines
+
+• One-Year Callback: CS2 coverage on December 13, 2026, highlighted NAVI's elimination of FURIA at the 2025 Budapest Major ahead of the two teams meeting in the December 2026 Singapore Major grand final.
+• Champions & MVP: Team Vitality defeated FaZe Clan 3–1 in the grand final for $500,000, earning back-to-back Major titles and a third Major MVP award for ZywOo.
+• First Best-of-Five Major Final: Organized by StarLadder across MTK Sportpark (stages 1–3) and MVM Dome (playoffs), the event introduced a best-of-five grand final format for the first time in Counter-Strike Major history.
+• Notable Placements: Team Spirit and Natus Vincere tied for 3rd–4th ($80,000 each), while The MongolZ, Team Falcons, MOUZ, and FURIA finished 5th–8th ($45,000 each).`
             },
 
             {
@@ -305,22 +496,23 @@
                 date: "2025 оны 1-р сарын 10",
                 content: `Team Vitality is delighted to announce the arrival of Robin ‘ropz’ Kool, one of Counter-Strike’s legends, to its CS2 roster. The Estonian player, a former FaZe Clan member, brings his experience and exceptional talent to the team.
 
-                            ROPZ: AN EXCEPTIONAL CAREER
-                    At just 25 years old, Robin ‘ropz’ Kool’s career is marked by numerous victories and MVP titles. On the scene, Ropz is renowned for his precision, consistency, and tactical prowess.
+ROPZ: AN EXCEPTIONAL CAREER
 
-                    ropz’s arrival reinforces Team Vitality’s commitment to excellence and solidifies its position among the world’s best CS2 rosters. Ready to push the boundaries of CS2 competition, this signing marks the club’s next step toward reaching even greater heights.
+At just 25 years old, Robin ‘ropz’ Kool’s career is marked by numerous victories and MVP titles. On the scene, Ropz is renowned for his precision, consistency, and tactical prowess.
 
-                            THE FULL SQUAD
-                    For this new season, Team Vitality’s new roster consists of:
+ropz’s arrival reinforces Team Vitality’s commitment to excellence and solidifies its position among the world’s best CS2 rosters.
 
-                                Dan ‘apEX’ Madesclaire
-                                Mathieu ‘ZywOo’ Herbaut
-                                Shahar ‘flameZ’ Shushan
-                                William ‘mezii’ Merriman
-                                Robin ‘ropz’ Kool
-                    The team remains coached by Head Coach Rémy “XTQZZZ” Quoniam and assistant coach Mathieu “MaT” Leber, and managed by the new Team Manager Amy May ‘Aphiren’ Snowdon.
+THE FULL SQUAD
 
-                    “Recruiting ropz is the culmination of several years of discussions and mutual respect. We have followed his journey with admiration, and the stars aligned this year for him to join us. We know that he is leaving more than just a team, but a true family, and we are determined to prove to him that he made the right choice. He fully embodies our project, with the ambition to write the club’s history and build a legacy in CS,” explains Fabien Neo Devide, President of Team Vitality. “His experience, versatility, and understanding of the game are invaluable assets. He is a player with a heart of gold, one of the most inspiring in Counter-Strike history, and someone who embodies the values we stand for. With him, we solidify our place among the world’s CS elite, and this is an incredible opportunity for Team Vitality.”`
+For this new season, Team Vitality’s new roster consists of:
+
+Dan ‘apEX’ Madesclaire
+Mathieu ‘ZywOo’ Herbaut
+Shahar ‘flameZ’ Shushan
+William ‘mezii’ Merriman
+Robin ‘ropz’ Kool
+
+The team remains coached by Head Coach Rémy “XTQZZZ” Quoniam and assistant coach Mathieu “MaT” Leber.`
             },
 
             {
@@ -328,23 +520,25 @@
                 category: "ШИНЭЧЛЭЛТ",
                 image: "8d881c9e69922ab988c6304052979d16bc920346.png",
                 date: "2026 оны 12-р сарын 11",
-                content: `
-                            Latest Patch Highlights (November 23, 2026)
+                content: `Latest Patch Highlights (November 23, 2026)
 
-                                • Cobblestone Fixes: Fixed a spot in the princess tower where the bomb could get stuck out of reach, closed a spot at B site where grenades fell through the world, removed problematic wallbang spots and boosts, and smoothed player movement.
-                                • Animations & Gameplay: Fixed third-person silent reload animations and addressed reload/weapon-switch glitches.
+• Cobblestone Fixes: Fixed a spot in the princess tower where the bomb could get stuck out of reach, closed a spot at B site where grenades fell through the world, removed problematic wallbang spots and boosts, and smoothed player movement.
 
-                            Other Major Recent Updates
+• Animations & Gameplay: Fixed third-person silent reload animations and addressed reload/weapon-switch glitches.
 
-                                • Cobblestone & Map Pool (November 17, 2026): Cobblestone returned to CS2 with snow and new routes alongside updates tied to the PGL Singapore Major.
-                                • Demo & AUG Tweaks (October 2026): Added a progress bar and click-and-drag camera controls to the demo/replay viewer, and trimmed half a second off the AUG reload time.
-                                • 3v3 "Rush" Mode & Silent Reloads (September 2026): Introduced the fast-paced 3v3 Rush mode, silent reloads (by holding the reload key), crosshair updates, and Premier map selection adjustments.`
+Other Major Recent Updates
+
+• Cobblestone & Map Pool (November 17, 2026): Cobblestone returned to CS2 with snow and new routes alongside updates tied to the PGL Singapore Major.
+
+• Demo & AUG Tweaks (October 2026): Added a progress bar and click-and-drag camera controls to the demo/replay viewer, and trimmed half a second off the AUG reload time.
+
+• 3v3 "Rush" Mode & Silent Reloads (September 2026): Introduced the fast-paced 3v3 Rush mode, silent reloads, crosshair updates, and Premier map selection adjustments.`
             }
 
         ];
 
 
-        // Мэдээ хайх функц
+        // МЭДЭЭ ХАЙХ
         document.getElementById("searchInput").addEventListener("keyup", function() {
 
             let searchText = this.value.toLowerCase();
@@ -360,12 +554,13 @@
                 } else {
                     news[i].style.display = "none";
                 }
+
             }
 
         });
 
 
-        // Дэлгэрэнгүй мэдээ харуулах функц
+        // ДЭЛГЭРЭНГҮЙ МЭДЭЭ ХАРУУЛАХ
         function readNews(index) {
 
             let selectedNews = newsData[index];
@@ -389,7 +584,7 @@
         }
 
 
-        // Мэдээний жагсаалт руу буцах функц
+        // МЭДЭЭНИЙ ЖАГСААЛТ РУУ БУЦАХ
         function closeNews() {
 
             document.getElementById("detailSection").style.display = "none";
@@ -399,6 +594,90 @@
             window.scrollTo(0, 0);
 
         }
+
+
+        // 2027 ОНЫ COUNTDOWN
+        function updateCountdown() {
+
+            let newYear = new Date("January 1, 2027 00:00:00+08:00").getTime();
+
+            let now = new Date().getTime();
+
+            let difference = newYear - now;
+
+            if (difference <= 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+            let hours = Math.floor(
+                (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+            );
+
+            let minutes = Math.floor(
+                (difference % (1000 * 60 * 60)) / (1000 * 60)
+            );
+
+            let seconds = Math.floor(
+                (difference % (1000 * 60)) / 1000
+            );
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+
+        }
+
+        updateCountdown();
+
+        setInterval(updateCountdown, 1000);
+
+
+        // ЦАСНЫ ШИРХЭГ ҮҮСГЭХ
+        function createSnow() {
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                return;
+            }
+
+            let snow = document.createElement("div");
+
+            snow.className = "snowflake";
+
+            snow.innerText = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+
+            snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+
+            snow.style.opacity = Math.random();
+
+            let duration = Math.random() * 5 + 5;
+
+            snow.style.animationDuration = duration + "s";
+
+            document.body.appendChild(snow);
+
+            setTimeout(function() {
+                snow.remove();
+            }, duration * 1000);
+
+        }
+
+        setInterval(createSnow, 350);
+
+
+        // ОГНОО ХАРУУЛАХ
+        let today = new Date();
+
+        document.getElementById("holidayDate").innerText =
+            "Өнөөдөр: " + today.toLocaleDateString("mn-MN");
 
     </script>
 

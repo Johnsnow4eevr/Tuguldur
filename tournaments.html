@@ -10,13 +10,15 @@
 
     <style>
         body {
-            background-color: #10141c;
+            background: #10141c;
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
+        /* Navbar */
         .navbar {
-            background-color: #191f2b;
+            background: #191f2b;
         }
 
         .navbar-brand {
@@ -29,189 +31,610 @@
             color: white;
         }
 
-        .nav-link:hover {
-            color: #ff4141;
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ff4141 !important;
         }
 
+        /* New Year banner */
+        .newyear-banner {
+            background: linear-gradient(110deg, #192b3d, #263d50, #192b3d);
+            border: 1px solid #53677c;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newyear-banner h2 {
+            color: #f5d98b;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .newyear-banner p {
+            color: #d4dce5;
+            margin-bottom: 8px;
+        }
+
+        #countdown {
+            color: #ffdb8a;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Page title */
         .page-title {
             color: #ff4141;
             margin-top: 35px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .description {
+            color: #aeb7c5;
             margin-bottom: 25px;
         }
 
-        .tournament-card {
-            background-color: #1b2330;
-            border-radius: 10px;
-            padding: 20px;
+        /* Match filters */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
             margin-bottom: 20px;
-            transition: 0.3s;
         }
 
-        .tournament-card:hover {
-            transform: translateY(-5px);
+        .filter-btn {
+            background: #202a38;
+            color: #c5ccd6;
+            border: 1px solid #303c4e;
+            padding: 9px 18px;
+            border-radius: 6px;
+            transition: 0.2s;
         }
 
-        .tournament-card h4 {
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #ff4141;
             color: white;
+            border-color: #ff4141;
         }
 
-        .tournament-card p {
-            color: #b7bdc8;
+        /* Date heading */
+        .date-heading {
+            background: #1b2330;
+            padding: 13px 17px;
+            border-left: 4px solid #ff4141;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #e8edf5;
         }
 
-        .team {
-            background-color: #293345;
-            padding: 12px;
-            border-radius: 7px;
+        /* Match card */
+        .match-card {
+            background: #191f2b;
+            border: 1px solid #293344;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .match-card:hover {
+            background: #222d3c;
+            border-color: #ff4141;
+            transform: translateY(-2px);
+        }
+
+        .match-event {
+            width: 25%;
+        }
+
+        .event-name {
+            color: #d5dce7;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .event-type {
+            color: #8290a3;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .match-teams {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-name {
+            width: 40%;
             text-align: center;
             font-weight: bold;
+            font-size: 15px;
+        }
+
+        .vs {
+            color: #ff4141;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .match-info {
+            width: 25%;
+            text-align: right;
+        }
+
+        .match-time {
+            color: #e1e5ec;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .match-format {
+            color: #8995a7;
+            font-size: 12px;
+            margin-top: 5px;
         }
 
         .status {
-            color: #ff4141;
+            font-size: 11px;
             font-weight: bold;
+            padding: 5px 9px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 6px;
         }
 
-        .info-btn {
-            background-color: #ff4141;
+        .upcoming {
+            color: #f0c56b;
+            background: #40351e;
+        }
+
+        .live {
+            color: #ff6666;
+            background: #492326;
+        }
+
+        .finished {
+            color: #8ed5a1;
+            background: #203c2a;
+        }
+
+        .team-logo {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+            margin-right: 5px;
+        }
+
+        /* Christmas decoration */
+        .snowflake {
+            position: fixed;
+            top: -15px;
             color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 5px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: snowfall linear forwards;
+            opacity: 0.7;
         }
 
-        .info-btn:hover {
-            background-color: #d92d2d;
+        @keyframes snowfall {
+            to {
+                transform: translateY(105vh);
+                opacity: 0.1;
+            }
+        }
+
+        .snow-decoration {
+            color: #dcecff;
+            font-size: 22px;
+        }
+
+        /* Modal */
+        .modal-content {
+            background: #1b2330;
+            color: white;
+            border: 1px solid #39485d;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #39485d;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #39485d;
+        }
+
+        .btn-close {
+            filter: invert(1);
         }
 
         footer {
-            background-color: #191f2b;
+            background: #191f2b;
             text-align: center;
             padding: 20px;
-            margin-top: 40px;
+            margin-top: 50px;
             color: #aaa;
+        }
+
+        @media (max-width: 650px) {
+            .match-card {
+                flex-wrap: wrap;
+                padding: 14px;
+            }
+
+            .match-event {
+                width: 100%;
+            }
+
+            .match-teams {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .match-info {
+                width: 100%;
+                text-align: left;
+            }
+
+            .team-name {
+                font-size: 13px;
+            }
+
+            .newyear-banner h2 {
+                font-size: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">CSNEWS</a>
-
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
-                    <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="tournaments.html">Тэмцээн</a></li>
-                    <li class="nav-item"><a class="nav-link" href="teams.html">Багууд</a></li>
-                    <li class="nav-item"><a class="nav-link" href="players.html">Тоглогчид</a></li>
-                    <li class="nav-item"><a class="nav-link" href="login.html">Нэвтрэх</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
 
-        <h2 class="page-title">CS2 Тэмцээнүүд</h2>
+        <a class="navbar-brand" href="index.html">CSNEWS</a>
 
-        <p style="color: #b7bdc8;">
-            Counter-Strike 2-ийн тэмцээнүүд болон багуудын тоглолтын мэдээлэл.
-        </p>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <div class="tournament-card">
-            <span class="status">Олон улсын тэмцээн</span>
-            <h4 class="mt-2">Major Championship</h4>
-
-            <p>Counter-Strike 2-ийн шилдэг багууд оролцдог томоохон тэмцээн.</p>
-
-            <div class="row g-3 my-3">
-                <div class="col-5">
-                    <div class="team">Team Vitality</div>
-                </div>
-
-                <div class="col-2 text-center">
-                    <h5>VS</h5>
-                </div>
-
-                <div class="col-5">
-                    <div class="team">Team Spirit</div>
-                </div>
-            </div>
-
-            <button class="info-btn" onclick="showInfo('Major Championship')">
-                Дэлгэрэнгүй
-            </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
+                <li class="nav-item"><a class="nav-link active" href="tournaments.html">Тэмцээн</a></li>
+                <li class="nav-item"><a class="nav-link" href="teams.html">Багууд</a></li>
+                <li class="nav-item"><a class="nav-link" href="players.html">Тоглогчид</a></li>
+                <li class="nav-item"><a class="nav-link" href="video.html">Видео</a></li>
+                <li class="nav-item"><a class="nav-link" href="login.html">Нэвтрэх</a></li>
+            </ul>
         </div>
-        <div class="tournament-card">
-            <span class="status">Тэмцээний мэдээлэл</span>
-            <h4 class="mt-2">ESL Pro League</h4>
-            <p>Олон улсын мэргэжлийн CS2 багуудын оролцдог тэмцээн.</p>
-            <div class="row g-3 my-3">
-                <div class="col-5">
-                    <div class="team">FaZe Clan</div>
-                </div>
 
-                <div class="col-2 text-center">
-                    <h5>VS</h5>
-                </div>
+    </div>
+</nav>
 
-                <div class="col-5">
-                    <div class="team">NAVI</div>
-                </div>
+
+<div class="container">
+
+    <!-- New Year banner -->
+    <div class="newyear-banner">
+        <div class="snow-decoration">❄ ❄ 🎄 ❄ ❄</div>
+        <h2 class="mt-2">CSNEWS WINTER EDITION</h2>
+        <p>Шинэ жилийн баярын мэнд хүргэе!</p>
+        <div>2027 он хүртэл</div>
+        <div id="countdown">Тооцоолж байна...</div>
+    </div>
+
+
+    <!-- Title -->
+    <h2 class="page-title">CS2 MATCHES</h2>
+
+    <p class="description">
+        Counter-Strike 2 тэмцээнүүдийн тоглолтын жагсаалт.
+    </p>
+
+
+    <!-- Filters -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterMatches('all', this)">
+            Бүгд
+        </button>
+
+        <button class="filter-btn" onclick="filterMatches('upcoming', this)">
+            Удахгүй
+        </button>
+
+        <button class="filter-btn" onclick="filterMatches('live', this)">
+            Live
+        </button>
+
+        <button class="filter-btn" onclick="filterMatches('finished', this)">
+            Дууссан
+        </button>
+    </div>
+
+
+    <!-- Match list -->
+    <div id="matchList">
+
+        <!-- Day 1 -->
+        <div class="date-heading">📅 2026 оны 12-р сарын 17</div>
+
+        <div class="match-card" data-status="upcoming"
+            onclick="showInfo('Major Championship', 'Team Vitality', 'Team Spirit', 'Тов зарлагдаагүй')">
+
+            <div class="match-event">
+                <div class="event-name">Shankhai Major</div>
+                <div class="event-type">International Tournament</div>
             </div>
 
-            <button class="info-btn" onclick="showInfo('ESL Pro League')">
-                Дэлгэрэнгүй
-            </button>
+            <div class="match-teams">
+                <div class="team-name">Team Vitality</div>
+                <span class="vs">VS</span>
+                <div class="team-name">Team Spirit</div>
+            </div>
+
+            <div class="match-info">
+                <div class="match-time">Тов зарлагдаагүй</div>
+                <div class="match-format">BO3</div>
+                <span class="status upcoming">UPCOMING</span>
+            </div>
         </div>
-        <div class="tournament-card">
-            <span class="status">Тэмцээний мэдээлэл</span>
-            <h4 class="mt-2">BLAST Premier</h4>
 
-            <p>Шилдэг багуудын өрсөлдөөнийг харуулдаг CS2 тэмцээн.</p>
 
-            <div class="row g-3 my-3">
-                <div class="col-5">
-                    <div class="team">G2 Esports</div>
-                </div>
+        <div class="match-card" data-status="upcoming"
+            onclick="showInfo('ESL Pro League', 'FaZe Clan', 'NAVI', 'Тов зарлагдаагүй')">
 
-                <div class="col-2 text-center">
-                    <h5>VS</h5>
-                </div>
-
-                <div class="col-5">
-                    <div class="team">MOUZ</div>
-                </div>
+            <div class="match-event">
+                <div class="event-name">ESL Pro League</div>
+                <div class="event-type">Professional League</div>
             </div>
 
-            <button class="info-btn" onclick="showInfo('BLAST Premier')">
-                Дэлгэрэнгүй
-            </button>
+            <div class="match-teams">
+                <div class="team-name">FaZe Clan</div>
+                <span class="vs">VS</span>
+                <div class="team-name">NAVI</div>
+            </div>
+
+            <div class="match-info">
+                <div class="match-time">Тов зарлагдаагүй</div>
+                <div class="match-format">BO3</div>
+                <span class="status upcoming">UPCOMING</span>
+            </div>
+        </div>
+
+
+        <!-- Day 2 -->
+        <div class="date-heading">📅 2026 оны 12-р сарын 18</div>
+
+        <div class="match-card" data-status="upcoming"
+            onclick="showInfo('BLAST Premier', 'G2 Esports', 'MOUZ', 'Тов зарлагдаагүй')">
+
+            <div class="match-event">
+                <div class="event-name">BLAST Premier</div>
+                <div class="event-type">International Tournament</div>
+            </div>
+
+            <div class="match-teams">
+                <div class="team-name">G2 Esports</div>
+                <span class="vs">VS</span>
+                <div class="team-name">MOUZ</div>
+            </div>
+
+            <div class="match-info">
+                <div class="match-time">Тов зарлагдаагүй</div>
+                <div class="match-format">BO3</div>
+                <span class="status upcoming">UPCOMING</span>
+            </div>
+        </div>
+
+
+        <div class="match-card" data-status="upcoming"
+            onclick="showInfo('Tournament Match', 'The MongolZ', 'Falcons', 'Тов зарлагдаагүй')">
+
+            <div class="match-event">
+                <div class="event-name">Tournament Match</div>
+                <div class="event-type">Group Stage</div>
+            </div>
+
+            <div class="match-teams">
+                <div class="team-name">The MongolZ</div>
+                <span class="vs">VS</span>
+                <div class="team-name">Falcons</div>
+            </div>
+
+            <div class="match-info">
+                <div class="match-time">Тов зарлагдаагүй</div>
+                <div class="match-format">BO3</div>
+                <span class="status upcoming">UPCOMING</span>
+            </div>
         </div>
 
     </div>
 
-    <footer>
-        <p>© 2026 CSNEWS | Counter-Strike 2 мэдээллийн сайт</p>
-    </footer>
+    <p id="noMatches" style="display:none; color:#aeb7c5; padding:20px 0;">
+        Энэ ангилалд тоглолт алга байна.
+    </p>
 
-    <script>
-        // Тэмцээний дэлгэрэнгүй мэдээлэл харуулах функц
-        function showInfo(name) {
-            alert(name + " тэмцээний дэлгэрэнгүй мэдээлэл.");
+    <p style="color:#778396; font-size:12px; margin-top:20px;">
+        * Дээрх тоглолтууд нь загварын жишээ мэдээлэл бөгөөд бодит хуваарь биш.
+    </p>
+
+</div>
+
+
+<!-- Match detail modal -->
+<div class="modal fade" id="matchModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEvent">Тэмцээний мэдээлэл</h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body text-center">
+                <h4 id="modalTeams"></h4>
+                <p id="modalTime" style="color:#aeb7c5;"></p>
+                <p>Тоглолтын формат: BO3</p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-danger" data-bs-dismiss="modal">
+                    Хаах
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <p>© 2026 CSNEWS | Counter-Strike 2 мэдээллийн сайт</p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // New Year countdown
+    function updateCountdown() {
+
+        const newYear = new Date("2027-01-01T00:00:00+08:00");
+        const now = new Date();
+
+        const difference = newYear - now;
+
+        if (difference <= 0) {
+            document.getElementById("countdown").innerText =
+                "🎉 HAPPY NEW YEAR 2027!";
+            return;
         }
-    </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        document.getElementById("countdown").innerText =
+            days + " өдөр " +
+            hours + " цаг " +
+            minutes + " минут " +
+            seconds + " секунд";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+
+    // Snow animation
+    function createSnow() {
+
+        const snow = document.createElement("div");
+
+        snow.className = "snowflake";
+        snow.innerText = "❄";
+
+        snow.style.left = Math.random() * 100 + "vw";
+        snow.style.fontSize = (Math.random() * 10 + 10) + "px";
+        snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+        document.body.appendChild(snow);
+
+        setTimeout(function() {
+            snow.remove();
+        }, 10000);
+    }
+
+    setInterval(createSnow, 350);
+
+
+    // Match filter
+    function filterMatches(status, button) {
+
+        const matches = document.querySelectorAll(".match-card");
+        const headings = document.querySelectorAll(".date-heading");
+
+        document.querySelectorAll(".filter-btn").forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        let visibleCount = 0;
+
+        matches.forEach(function(match) {
+
+            if (status === "all" || match.dataset.status === status) {
+                match.style.display = "flex";
+                visibleCount++;
+            } else {
+                match.style.display = "none";
+            }
+
+        });
+
+        headings.forEach(function(heading) {
+
+            let next = heading.nextElementSibling;
+            let hasVisibleMatch = false;
+
+            while (next && !next.classList.contains("date-heading")) {
+
+                if (next.classList.contains("match-card") &&
+                    next.style.display !== "none") {
+                    hasVisibleMatch = true;
+                }
+
+                next = next.nextElementSibling;
+            }
+
+            heading.style.display = hasVisibleMatch ? "block" : "none";
+        });
+
+        document.getElementById("noMatches").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+
+    // Match details
+    function showInfo(event, team1, team2, time) {
+
+        document.getElementById("modalEvent").innerText = event;
+
+        document.getElementById("modalTeams").innerText =
+            team1 + " VS " + team2;
+
+        document.getElementById("modalTime").innerText =
+            "Тоглолтын цаг: " + time;
+
+        const modal = new bootstrap.Modal(
+            document.getElementById("matchModal")
+        );
+
+        modal.show();
+    }
+
+</script>
 
 </body>
 </html>

@@ -13,8 +13,10 @@
             background-color: #10141c;
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
+        /* NAVBAR */
         .navbar {
             background-color: #191f2b;
         }
@@ -29,16 +31,45 @@
             color: white;
         }
 
-        .nav-link:hover {
-            color: #ff4141;
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ff4141 !important;
         }
 
+        /* NEW YEAR */
+        .newyear-banner {
+            background: linear-gradient(120deg, #192b3d, #30465b, #192b3d);
+            border: 1px solid #52677c;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .newyear-banner h2 {
+            color: #f5d98b;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .newyear-banner p {
+            color: #d4dce5;
+        }
+
+        #countdown {
+            color: #ffdb8a;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        /* TITLE */
         .page-title {
             color: #ff4141;
             margin-top: 35px;
             margin-bottom: 15px;
         }
 
+        /* TEAM CARD */
         .team-card {
             background-color: #1b2330;
             border-radius: 10px;
@@ -77,6 +108,7 @@
             font-weight: bold;
         }
 
+        /* SEARCH */
         .search-box {
             background-color: #1b2330;
             color: white;
@@ -94,12 +126,14 @@
             box-shadow: none;
         }
 
+        /* BUTTON */
         .info-btn {
             background-color: #ff4141;
             color: white;
             border: none;
             padding: 8px 18px;
             border-radius: 5px;
+            transition: 0.2s;
         }
 
         .info-btn:hover {
@@ -111,6 +145,71 @@
             margin-bottom: 25px;
         }
 
+        /* PLAYER MODAL */
+        .modal-content {
+            background-color: #1b2330;
+            color: white;
+            border: 1px solid #39485d;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #39485d;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #39485d;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .player-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .player-list li {
+            background-color: #293345;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-role {
+            color: #ff7777;
+            font-size: 12px;
+        }
+
+        .roster-note {
+            color: #8995a7;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* SNOW */
+        .snowflake {
+            position: fixed;
+            top: -15px;
+            color: white;
+            pointer-events: none;
+            z-index: 9999;
+            animation: snowfall linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(105vh);
+                opacity: 0;
+            }
+        }
+
+        /* FOOTER */
         footer {
             background-color: #191f2b;
             text-align: center;
@@ -118,12 +217,23 @@
             margin-top: 40px;
             color: #aaa;
         }
+
+        @media(max-width: 600px) {
+            .newyear-banner h2 {
+                font-size: 21px;
+            }
+
+            .team-logo {
+                width: 90px;
+                height: 90px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
 
@@ -141,6 +251,7 @@
                     <li class="nav-item"><a class="nav-link" href="tournaments.html">Тэмцээн</a></li>
                     <li class="nav-item"><a class="nav-link active" href="teams.html">Багууд</a></li>
                     <li class="nav-item"><a class="nav-link" href="players.html">Тоглогчид</a></li>
+                    <li class="nav-item"><a class="nav-link" href="video.html">Видео</a></li>
                     <li class="nav-item"><a class="nav-link" href="login.html">Нэвтрэх</a></li>
                 </ul>
             </div>
@@ -148,32 +259,56 @@
         </div>
     </nav>
 
-    <!-- Teams section -->
+
+    <!-- MAIN CONTAINER -->
     <div class="container">
 
+        <!-- NEW YEAR BANNER -->
+        <div class="newyear-banner">
+
+            <div style="font-size:25px;">❄ 🎄 ❄</div>
+
+            <h2 class="mt-2">CSNEWS WINTER EDITION</h2>
+
+            <p>Шинэ жилийн баярын мэнд хүргэе!</p>
+
+            <div>2027 он хүртэл</div>
+
+            <div id="countdown">Тооцоолж байна...</div>
+
+        </div>
+
+
+        <!-- TEAM TITLE -->
         <h2 class="page-title">CS2 Мэргэжлийн багууд</h2>
 
-        <p style="color: #b7bdc8;">
+        <p style="color:#b7bdc8;">
             Counter-Strike 2-ийн мэргэжлийн багуудын танилцуулга.
         </p>
 
-        <!-- Search -->
+
+        <!-- SEARCH -->
         <div class="row mb-3">
             <div class="col-md-6">
+
                 <input type="text" id="searchInput"
                     class="form-control search-box"
                     placeholder="Багийн нэр хайх...">
+
             </div>
         </div>
 
-        <p class="team-count" id="teamCount">Нийт 26 баг</p>
+        <p class="team-count" id="teamCount">Нийт баг</p>
 
-        <!-- Team cards -->
+
+        <!-- TEAM CARDS -->
         <div class="row" id="teamList">
 
-            <!-- Team 1 -->
+
+            <!-- TEAM 1 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="https://vitality.gg/cdn/shop/files/Logo_Vitality.png?v=1788364943"
                     alt="Vitality"
@@ -182,13 +317,20 @@
                     <h4>Team Vitality</h4>
                     <p class="team-country">Франц</p>
                     <p>Олон улсын CS2 тэмцээнүүдэд өрсөлддөг баг.</p>
-                    <button class="info-btn" onclick="showTeam('Team Vitality','Франц')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Team Vitality','Франц')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 2 -->
+
+            <!-- TEAM 2 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="Faze_Clan.svg"
                     alt="FaZe Clan"
@@ -197,13 +339,20 @@
                     <h4>FaZe Clan</h4>
                     <p class="team-country">Олон улсын</p>
                     <p>Олон улсын цахим спортын мэргэжлийн баг.</p>
-                    <button class="info-btn" onclick="showTeam('FaZe Clan','Олон улсын')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('FaZe Clan','Олон улсын')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 3 -->
+
+            <!-- TEAM 3 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="images.png"
                     alt="NAVI">
@@ -211,13 +360,20 @@
                     <h4>Natus Vincere</h4>
                     <p class="team-country">Украин</p>
                     <p>Цахим спортын алдартай байгууллага.</p>
-                    <button class="info-btn" onclick="showTeam('Natus Vincere','Украин')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Natus Vincere','Украин')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 4 -->
+
+            <!-- TEAM 4 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="images (1).png"
                     alt="Spirit"
@@ -226,13 +382,20 @@
                     <h4>Team Spirit</h4>
                     <p class="team-country">Олон улсын</p>
                     <p>Олон улсын CS2 тэмцээнүүдэд оролцдог баг.</p>
-                    <button class="info-btn" onclick="showTeam('Team Spirit','Олон улсын')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Team Spirit','Олон улсын')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 5 -->
+
+            <!-- TEAM 5 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="https://g2esports.com/cdn/shop/files/G2-Esports-2020-Logo_87bf0678-e67f-4834-8b09-e56137ffaa80.png?v=1641913940&width=540"
                     alt="G2"
@@ -241,11 +404,20 @@
                     <h4>G2 Esports</h4>
                     <p class="team-country">Европ</p>
                     <p>Олон төрлийн цахим спортын байгууллага.</p>
-                    <button class="info-btn" onclick="showTeam('G2 Esports','Европ')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('G2 Esports','Европ')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
+
+
+            <!-- TEAM 6 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="https://mousesports.com/wp-content/uploads/2021/10/logo-favicon.svg"
                     alt="MOUZ"
@@ -254,150 +426,425 @@
                     <h4>MOUZ</h4>
                     <p class="team-country">Герман</p>
                     <p>Европын мэргэжлийн цахим спортын баг.</p>
-                    <button class="info-btn" onclick="showTeam('MOUZ','Герман')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('MOUZ','Герман')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
+
+
+            <!-- TEAM 7 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="FURIA_Esports_logo.svg.webp" alt="FURIA">
+
+                    <img class="team-logo"
+                    src="FURIA_Esports_logo.svg.webp"
+                    alt="FURIA"
+                    onerror="this.src='https://placehold.co/150x150/252d3a/ffffff?text=FURIA'">
+
                     <h4>FURIA</h4>
                     <p class="team-country">Бразил</p>
                     <p>Бразилийн мэргэжлийн CS2 баг.</p>
-                    <button class="info-btn" onclick="showTeam('FURIA','Бразил')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('FURIA','Бразил')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
+
+            <!-- TEAM 8 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="images (2).png" alt="Falcons"
+
+                    <img class="team-logo"
+                    src="images (2).png"
+                    alt="Falcons"
                     onerror="this.src='https://placehold.co/150x150/252d3a/ffffff?text=Falcons'">
+
                     <h4>Team Falcons</h4>
                     <p class="team-country">Саудын Араб</p>
                     <p>Олон улсын цахим спортын байгууллага.</p>
-                    <button class="info-btn" onclick="showTeam('Team Falcons','Саудын Араб')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Team Falcons','Саудын Араб')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
+
+
+            <!-- TEAM 9 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="images (3).png" alt="Liquid">
+
+                    <img class="team-logo"
+                    src="images (3).png"
+                    alt="Liquid"
+                    onerror="this.src='https://placehold.co/150x150/252d3a/ffffff?text=Liquid'">
+
                     <h4>Team Liquid</h4>
                     <p class="team-country">Олон улсын</p>
                     <p>Олон төрлийн цахим спортын баг.</p>
-                    <button class="info-btn" onclick="showTeam('Team Liquid','Олон улсын')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Team Liquid','Олон улсын')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
+
+            <!-- TEAM 10 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="600px-ENCE_2020_full_lightmode.png" alt="ENCE">
+
+                    <img class="team-logo"
+                    src="600px-ENCE_2020_full_lightmode.png"
+                    alt="ENCE">
+
                     <h4>ENCE</h4>
                     <p class="team-country">Финланд</p>
                     <p>Европын цахим спортын байгууллага.</p>
-                    <button class="info-btn" onclick="showTeam('ENCE','Финланд')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('ENCE','Финланд')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
+
+
+            <!-- TEAM 11 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="600px-BIG_2020_lightmode.png" alt="BIG">
+
+                    <img class="team-logo"
+                    src="600px-BIG_2020_lightmode.png"
+                    alt="BIG">
+
                     <h4>BIG</h4>
                     <p class="team-country">Герман</p>
                     <p>Германы мэргэжлийн цахим спортын баг.</p>
-                    <button class="info-btn" onclick="showTeam('BIG','Герман')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('BIG','Герман')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 12 -->
+
+            <!-- TEAM 12 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Heroic_2023_logo.png" alt="HEROIC"
+
+                    <img class="team-logo"
+                    src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Heroic_2023_logo.png"
+                    alt="HEROIC"
                     onerror="this.src='https://placehold.co/150x150/252d3a/ffffff?text=HEROIC'">
+
                     <h4>HEROIC</h4>
                     <p class="team-country">Европ</p>
                     <p>Олон улсын тэмцээнүүдэд оролцдог баг.</p>
-                    <button class="info-btn" onclick="showTeam('HEROIC','Европ')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('HEROIC','Европ')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 16 -->
+
+            <!-- TEAM 13 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
+
                     <img class="team-logo"
                     src="https://mb.cision.com/Public/18890/0/86c6f3c213bccbe0_org.png"
                     alt="Astralis"
                     onerror="this.src='https://placehold.co/150x150/252d3a/ffffff?text=A'">
+
                     <h4>Astralis</h4>
                     <p class="team-country">Дани</p>
                     <p>Данийн мэргэжлийн цахим спортын баг.</p>
-                    <button class="info-btn" onclick="showTeam('Astralis','Дани')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Astralis','Дани')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 19 -->
+
+            <!-- TEAM 14 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="600px-BetBoom_Team_2024_allmode.png" alt="BetBoom">
+
+                    <img class="team-logo"
+                    src="600px-BetBoom_Team_2024_allmode.png"
+                    alt="BetBoom">
+
                     <h4>BetBoom Team</h4>
                     <p class="team-country">Олон улсын</p>
                     <p>CS2-ийн мэргэжлийн тэмцээнүүдэд оролцдог баг.</p>
-                    <button class="info-btn" onclick="showTeam('BetBoom Team','Олон улсын')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('BetBoom Team','Олон улсын')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 22 -->
+
+            <!-- TEAM 15 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="The_MongolZ_2024_03_allmode.png" alt="The MongolZ">
+
+                    <img class="team-logo"
+                    src="The_MongolZ_2024_03_allmode.png"
+                    alt="The MongolZ">
+
                     <h4>The MongolZ</h4>
                     <p class="team-country">Монгол</p>
                     <p>Монголын мэргэжлийн Counter-Strike баг.</p>
-                    <button class="info-btn" onclick="showTeam('The MongolZ','Монгол')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('The MongolZ','Монгол')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 23 -->
+
+            <!-- TEAM 16 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="600px-TyLoo_2016_allmode.png" alt="TYLOO">
+
+                    <img class="team-logo"
+                    src="600px-TyLoo_2016_allmode.png"
+                    alt="TYLOO">
+
                     <h4>TYLOO</h4>
                     <p class="team-country">Хятад</p>
                     <p>Азийн мэргэжлийн цахим спортын баг.</p>
-                    <button class="info-btn" onclick="showTeam('TYLOO','Хятад')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('TYLOO','Хятад')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 25 -->
+
+            <!-- TEAM 17 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="Flyquest_logo_2021.svg" alt="FlyQuest">
+
+                    <img class="team-logo"
+                    src="Flyquest_logo_2021.svg"
+                    alt="FlyQuest">
+
                     <h4>FlyQuest</h4>
                     <p class="team-country">Австрали</p>
                     <p>Австралийн цахим спортын байгууллага.</p>
-                    <button class="info-btn" onclick="showTeam('FlyQuest','Австрали')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('FlyQuest','Австрали')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
-            <!-- Team 26 -->
+
+            <!-- TEAM 18 -->
             <div class="col-md-4 team-item">
                 <div class="team-card">
-                    <img class="team-logo" src="600px-Legacy_full_lightmode.png" alt="Legacy">
+
+                    <img class="team-logo"
+                    src="600px-Legacy_full_lightmode.png"
+                    alt="Legacy">
+
                     <h4>Legacy</h4>
                     <p class="team-country">Бразил</p>
                     <p>Бразилийн мэргэжлийн CS2 баг.</p>
-                    <button class="info-btn" onclick="showTeam('Legacy','Бразил')">Дэлгэрэнгүй</button>
+
+                    <button class="info-btn"
+                    onclick="showTeam('Legacy','Бразил')">
+                        Дэлгэрэнгүй
+                    </button>
+
                 </div>
             </div>
 
         </div>
+
+        <p id="noTeams" style="display:none; color:#aaa;">
+            Хайсан баг олдсонгүй.
+        </p>
+
     </div>
 
-    <!-- Footer -->
+
+    <!-- PLAYER MODAL -->
+    <div class="modal fade" id="teamModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="modalTeamName">
+                        Багийн мэдээлэл
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p id="modalCountry" style="color:#ff4141;"></p>
+
+                    <h6 class="mb-3">Багийн тоглогчид</h6>
+
+                    <ul class="player-list" id="playerList"></ul>
+
+                    <p class="roster-note">
+                        * Тоглогчдын нэрс нь жишээ мэдээлэл бөгөөд одоогийн
+                        албан ёсны бүрэлдэхүүн гэж баталгаажаагүй.
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-danger"
+                        data-bs-dismiss="modal">
+                        Хаах
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
     <footer>
         <p>© 2026 CSNEWS | Counter-Strike 2 мэдээллийн сайт</p>
     </footer>
 
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
 
-        // Баг хайх функц
+        // 1. БАГУУДЫН ТОГЛОГЧДЫН ЖАГСААЛТ
+
+        const teamPlayers = {
+
+            "Team Vitality": [
+                "apEX", "ZywOo", "ropz", "mezii", "flameZ"
+            ],
+
+            "FaZe Clan": [
+                "karrigan", "frozen", "broky", "Twistzz", "rain"
+            ],
+
+            "Natus Vincere": [
+                "Aleksib", "b1t", "iM", "w0nderful", "jL"
+            ],
+
+            "Team Spirit": [
+                "donk", "sh1ro", "magixx", "zont1x", "chopper"
+            ],
+
+            "G2 Esports": [
+                "huNter-", "NiKo", "m0NESY", "malbsMd", "HeavyGod"
+            ],
+
+            "MOUZ": [
+                "Brollan", "torzsi", "xertioN", "Jimpphat", "Spinx"
+            ],
+
+            "FURIA": [
+                "FalleN", "yuurih", "KSCERATO", "YEKINDAR", "molodoy"
+            ],
+
+            "Team Falcons": [
+                "NiKo", "m0NESY", "TeSeS", "kyxsan", "degster"
+            ],
+
+            "Team Liquid": [
+                "NAF", "Twistzz", "ultimate", "jks", "NertZ"
+            ],
+
+            "ENCE": [
+                "Тоглогч 1", "Тоглогч 2", "Тоглогч 3",
+                "Тоглогч 4", "Тоглогч 5"
+            ],
+
+            "BIG": [
+                "tabseN", "Krimbo", "syrsoN", "prosus", "JDC"
+            ],
+
+            "HEROIC": [
+                "Тоглогч 1", "Тоглогч 2", "Тоглогч 3",
+                "Тоглогч 4", "Тоглогч 5"
+            ],
+
+            "Astralis": [
+                "device", "Staehr", "jabbi", "stavn", "HooXi"
+            ],
+
+            "BetBoom Team": [
+                "nafany", "s1ren", "zorte", "KaiR0N-", "danistzz"
+            ],
+
+            "The MongolZ": [
+                "bLitz", "Techno", "910", "mzinho", "Senzu"
+            ],
+
+            "TYLOO": [
+                "JamYoung", "Jee", "Attacker", "Mercury", "Moseyuh"
+            ],
+
+            "FlyQuest": [
+                "INS", "aliStair", "Vexite", "Liazz", "nettik"
+            ],
+
+            "Legacy": [
+                "latto", "dumau", "saadzin", "lux", "n1ssim"
+            ]
+
+        };
+
+
+        // 2. БАГ ХАЙХ ФУНКЦ
+
         document.getElementById("searchInput").addEventListener("keyup", function() {
 
             let searchText = this.value.toLowerCase();
@@ -411,31 +858,168 @@
                 let teamName = teams[i].innerText.toLowerCase();
 
                 if (teamName.includes(searchText)) {
+
                     teams[i].style.display = "block";
                     count++;
+
                 } else {
+
                     teams[i].style.display = "none";
+
                 }
+
             }
 
             document.getElementById("teamCount").innerText =
                 "Олдсон баг: " + count;
 
+            document.getElementById("noTeams").style.display =
+                count === 0 ? "block" : "none";
+
         });
 
-        // Багийн мэдээлэл харуулах функц
+
+        // 3. БАГИЙН ДЭЛГЭРЭНГҮЙ МЭДЭЭЛЭЛ
+
         function showTeam(name, country) {
 
-            alert(
-                "Багийн нэр: " + name +
-                "\nУлс: " + country
+            document.getElementById("modalTeamName").innerText = name;
+
+            document.getElementById("modalCountry").innerText =
+                "Улс: " + country;
+
+            let players = teamPlayers[name] || [];
+
+            let playerList = document.getElementById("playerList");
+
+            playerList.innerHTML = "";
+
+            if (players.length === 0) {
+
+                playerList.innerHTML =
+                    "<li>Тоглогчийн мэдээлэл оруулаагүй байна.</li>";
+
+            } else {
+
+                players.forEach(function(player, index) {
+
+                    let li = document.createElement("li");
+
+                    let playerName = document.createElement("span");
+
+                    playerName.innerText =
+                        (index + 1) + ". " + player;
+
+                    let role = document.createElement("span");
+
+                    role.className = "player-role";
+                    role.innerText = "PLAYER";
+
+                    li.appendChild(playerName);
+                    li.appendChild(role);
+
+                    playerList.appendChild(li);
+
+                });
+
+            }
+
+            let modal = new bootstrap.Modal(
+                document.getElementById("teamModal")
             );
+
+            modal.show();
 
         }
 
-    </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        // 4. ШИНЭ ЖИЛИЙН COUNTDOWN
+
+        function updateCountdown() {
+
+            const newYear = new Date("2027-01-01T00:00:00+08:00");
+
+            const now = new Date();
+
+            const difference = newYear - now;
+
+            if (difference <= 0) {
+
+                document.getElementById("countdown").innerText =
+                    "🎉 HAPPY NEW YEAR 2027!";
+
+                return;
+
+            }
+
+            const days = Math.floor(
+                difference / (1000 * 60 * 60 * 24)
+            );
+
+            const hours = Math.floor(
+                (difference / (1000 * 60 * 60)) % 24
+            );
+
+            const minutes = Math.floor(
+                (difference / (1000 * 60)) % 60
+            );
+
+            const seconds = Math.floor(
+                (difference / 1000) % 60
+            );
+
+            document.getElementById("countdown").innerText =
+                days + " өдөр " +
+                hours + " цаг " +
+                minutes + " минут " +
+                seconds + " секунд";
+
+        }
+
+        updateCountdown();
+
+        setInterval(updateCountdown, 1000);
+
+
+        // 5. ЦАС БУДРАХ ANIMATION
+
+        function createSnow() {
+
+            const snow = document.createElement("div");
+
+            snow.className = "snowflake";
+
+            snow.innerText = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+
+            snow.style.fontSize =
+                (Math.random() * 10 + 10) + "px";
+
+            snow.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            document.body.appendChild(snow);
+
+            setTimeout(function() {
+
+                snow.remove();
+
+            }, 10000);
+
+        }
+
+        setInterval(createSnow, 350);
+
+
+        // 6. НИЙТ БАГИЙН ТОО
+
+        const totalTeams = document.querySelectorAll(".team-item").length;
+
+        document.getElementById("teamCount").innerText =
+            "Нийт " + totalTeams + " баг";
+
+    </script>
 
 </body>
 </html>

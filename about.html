@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSNEWS - Бидний тухай</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #10141c;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: #191f2b;
+        }
+
+        .navbar-brand {
+            color: #ff4141 !important;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 7px;
+        }
+
+        .nav-link:hover {
+            color: #ff4141 !important;
+        }
+
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(135deg, #192536, #10141c);
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            color: #ff4141;
+            font-size: 48px;
+            font-weight: bold;
+            animation: appear 1s ease;
+        }
+
+        .hero p {
+            color: #c5ceda;
+            font-size: 18px;
+            margin-top: 15px;
+            animation: appear 1.5s ease;
+        }
+
+        .newyear {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #ffd166;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .countdown {
+            margin-top: 25px;
+            color: #ffd166;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #ff4141;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .about-card {
+            background: #1b2330;
+            border: 1px solid #303b4b;
+            border-radius: 15px;
+            padding: 30px;
+            height: 100%;
+            transition: 0.35s;
+            opacity: 0;
+            transform: translateY(35px);
+        }
+
+        .about-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff4141;
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        .about-card h3 {
+            color: #ff4141;
+            margin-bottom: 18px;
+        }
+
+        .about-card p {
+            color: #c5ceda;
+            line-height: 1.8;
+        }
+
+        .about-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #ffd166;
+            font-weight: bold;
+        }
+
+        .team-box {
+            background: #1b2330;
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            border: 1px solid #303b4b;
+        }
+
+        .team-box h2 {
+            color: #ff4141;
+        }
+
+        .team-box p {
+            color: #c5ceda;
+            line-height: 1.8;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            pointer-events: none;
+            z-index: 9999;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #191f2b;
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero {
+                padding: 65px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">CSNEWS</a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
+                <li class="nav-item"><a class="nav-link" href="tournaments.html">Тэмцээн</a></li>
+                <li class="nav-item"><a class="nav-link" href="teams.html">Багууд</a></li>
+                <li class="nav-item"><a class="nav-link" href="players.html">Тоглогчид</a></li>
+                <li class="nav-item"><a class="nav-link" href="video.html">Видео</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">Бидний тухай</a></li>
+                <li class="nav-item"><a class="nav-link" href="login.html">Нэвтрэх</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="newyear">❄ WINTER EDITION 2026 ❄</div>
+
+    <h1>БИДНИЙ ТУХАЙ</h1>
+
+    <p>
+        Counter-Strike 2 ертөнцийн мэдээ, баг, тоглогч болон тэмцээний мэдээллийг
+        нэг дороос.
+    </p>
+
+    <div class="countdown" id="countdown">
+        Шинэ он хүртэл тоолж байна...
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">CSNEWS гэж юу вэ?</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="about-card">
+                    <div class="about-icon">🎮</div>
+                    <h3>Бид хэн бэ?</h3>
+                    <p>
+                        CSNEWS бол Counter-Strike 2 тоглоомын ертөнцийн
+                        мэдээллийг сонирхогчдод хүргэх зорилготой
+                        мэдээллийн вэб сайт юм.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="about-card">
+                    <div class="about-icon">📰</div>
+                    <h3>Бидний зорилго</h3>
+                    <p>
+                        CS2-ийн сүүлийн үеийн мэдээ, тэмцээн, багууд болон
+                        тоглогчдын мэдээллийг ойлгомжтой, хялбар байдлаар
+                        хэрэглэгчдэд хүргэх.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="about-card">
+                    <div class="about-icon">🏆</div>
+                    <h3>Бидний хүсэл</h3>
+                    <p>
+                        Монголын CS2 сонирхогчдод зориулсан хэрэгцээтэй,
+                        энгийн бөгөөд сонирхолтой мэдээллийн платформ
+                        бүтээхийг зорьдог.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CSNEWS -->
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">Яагаад CSNEWS гэж?</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="about-card">
+                    <div class="about-icon">⚡</div>
+                    <h3>Хялбар мэдээлэл</h3>
+                    <p>
+                        Хэрэглэгчид мэдээ, тэмцээн, баг болон тоглогчдын
+                        мэдээллийг олон хуудас дамжихгүйгээр нэг сайтаас
+                        үзэх боломжтой.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="about-card">
+                    <div class="about-icon">🌍</div>
+                    <h3>CS2 нийгэмлэг</h3>
+                    <p>
+                        Counter-Strike 2 сонирхогчдыг нэгтгэж,
+                        esports-ийн ертөнцийн талаарх мэдээллийг
+                        хуваалцах орон зайг бий болгоно.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="section">
+    <div class="container">
+        <div class="team-box about-card">
+            <div class="about-icon">🎄</div>
+            <h2>CSNEWS баг</h2>
+
+            <p>
+                Энэхүү сайтыг Counter-Strike 2 тоглоом болон esports-д
+                дуртай хэрэглэгчдэд зориулан бүтээж байна.
+                Бидний зорилго бол мэдээллийг илүү сонирхолтой,
+                хүртээмжтэй байдлаар хүргэх юм.
+            </p>
+
+            <p class="highlight">
+                CSNEWS — Stay Updated. Stay Ahead.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 CSNEWS. All rights reserved. 🎄
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Шинэ жил хүртэлх хугацааг тоолох
+    function updateCountdown() {
+        const now = new Date();
+
+        // Монголын цагийн бүсээр шинэ оны эхлэл
+        const mongoliaTime = new Date(
+            now.toLocaleString("en-US", { timeZone: "Asia/Ulaanbaatar" })
+        );
+
+        const newYear = new Date(mongoliaTime.getFullYear() + 1, 0, 1);
+
+        const difference = newYear - mongoliaTime;
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / (1000 * 60)) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            "🎅 Шинэ он хүртэл: " +
+            days + " өдөр " +
+            hours + " цаг " +
+            minutes + " минут " +
+            seconds + " секунд";
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+
+    // Цас будруулах animation
+    function createSnow() {
+        const snow = document.createElement("div");
+
+        snow.className = "snow";
+        snow.innerHTML = "❄";
+
+        snow.style.left = Math.random() * 100 + "vw";
+        snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+        snow.style.opacity = Math.random();
+        snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+        document.body.appendChild(snow);
+
+        setTimeout(function() {
+            snow.remove();
+        }, 10000);
+    }
+
+    setInterval(createSnow, 250);
+
+
+    // Картууд дэлгэцэнд орж ирэхэд хөдөлгөөнтэй харагдуулах
+    const cards = document.querySelectorAll(".about-card");
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    cards.forEach(function(card) {
+        observer.observe(card);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- YouTube Error 153 засах тохиргоо -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>CSNEWS - Player Highlights</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #10141c;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: #191f2b;
+        }
+
+        .navbar-brand {
+            color: #ff4141 !important;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin: 0 6px;
+        }
+
+        .nav-link:hover {
+            color: #ff4141 !important;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(135deg, #1b2a3d, #10141c);
+        }
+
+        .winter {
+            color: #ffd166;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            color: #ff4141;
+            font-size: 45px;
+            font-weight: bold;
+            animation: appear 1s ease;
+        }
+
+        .hero p {
+            color: #c5ceda;
+            margin-top: 15px;
+        }
+
+        .countdown {
+            color: #ffd166;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #ff4141;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 45px 0 30px;
+        }
+
+        .video-card {
+            background: #1b2330;
+            border: 1px solid #303b4b;
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
+            transition: 0.35s;
+            opacity: 0;
+            transform: translateY(35px);
+        }
+
+        .video-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff4141;
+            box-shadow: 0 10px 25px #0006;
+        }
+
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            border: none;
+            background: #080b10;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .video-info p {
+            color: #aeb8c6;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .player-tag {
+            display: inline-block;
+            background: #ff4141;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .watch-link {
+            display: inline-block;
+            color: #ffd166;
+            text-decoration: none;
+            margin-top: 5px;
+        }
+
+        .watch-link:hover {
+            color: white;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            pointer-events: none;
+            z-index: 9999;
+            animation: snowfall linear forwards;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #191f2b;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">CSNEWS</a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Нүүр</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="news.html">Мэдээ</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="tournaments.html">Тэмцээн</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="teams.html">Багууд</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="players.html">Тоглогчид</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="videos.html">Видео</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">Бидний тухай</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">Нэвтрэх</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="winter">
+        ❄ CSNEWS WINTER EDITION ❄
+    </div>
+
+    <h1>TOP PLAYER HIGHLIGHTS</h1>
+
+    <p>
+        Дэлхийн шилдэг CS2 тоглогчдын гайхалтай мөчүүд.
+    </p>
+
+    <div class="countdown" id="countdown">
+        Шинэ он хүртэл...
+    </div>
+
+</section>
+
+
+<!-- VIDEO SECTION -->
+<div class="container">
+
+    <h2 class="section-title">
+        🔥 TOP 4 PLAYERS
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- ZYWOO -->
+        <div class="col-lg-6">
+
+            <div class="video-card">
+
+                <iframe
+                    class="video-frame"
+                    src="https://www.youtube.com/embed/Mx3K7Xoxs74"
+                    title="ZywOo Best Highlights"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="video-info">
+
+                    <span class="player-tag">
+                        TEAM VITALITY
+                    </span>
+
+                    <h3>⭐ ZywOo - Best Highlights</h3>
+
+                    <p>
+                        ZywOo-ийн шилдэг тоглолт, clutch болон
+                        AWP мөчүүд.
+                    </p>
+
+                    <a class="watch-link"
+                       href="https://www.youtube.com/watch?v=Mx3K7Xoxs74"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        YouTube дээр үзэх ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- DONK -->
+        <div class="col-lg-6">
+
+            <div class="video-card">
+
+                <iframe
+                    class="video-frame"
+                    src="https://www.youtube.com/embed/hDjxDWYmBHo"
+                    title="donk Best Highlights"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="video-info">
+
+                    <span class="player-tag">
+                        TEAM SPIRIT
+                    </span>
+
+                    <h3>🔥 donk - Best Highlights</h3>
+
+                    <p>
+                        donk-ийн гайхалтай aim, entry болон
+                        шилдэг тоглолтууд.
+                    </p>
+
+                    <a class="watch-link"
+                       href="https://www.youtube.com/watch?v=hDjxDWYmBHo"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        YouTube дээр үзэх ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- MONESY -->
+        <div class="col-lg-6">
+
+            <div class="video-card">
+
+                <iframe
+                    class="video-frame"
+                    src="https://www.youtube.com/embed/NuEKLWSdsGA?start=147"
+                    title="m0NESY Highlights"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="video-info">
+
+                    <span class="player-tag">
+                        M0NESY
+                    </span>
+
+                    <h3>🎯 m0NESY - Ace & No Scope</h3>
+
+                    <p>
+                        ESL-ийн шилдэг мөчүүдийн бичлэгээс
+                        m0NESY-ийн гайхалтай тоглолтууд.
+                    </p>
+
+                    <a class="watch-link"
+                       href="https://www.youtube.com/watch?v=NuEKLWSdsGA&t=147s"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        YouTube дээр үзэх ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- SENZU -->
+        <div class="col-lg-6">
+
+            <div class="video-card">
+
+                <iframe
+                    class="video-frame"
+                    src="https://www.youtube.com/embed/NuEKLWSdsGA?start=674"
+                    title="Senzu Highlights"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+                <div class="video-info">
+
+                    <span class="player-tag">
+                        THE MONGOLZ
+                    </span>
+
+                    <h3>🇲🇳 Senzu - No Scope 3K</h3>
+
+                    <p>
+                        Senzu-ийн гайхалтай No Scope 3K
+                        тоглолтын мөч.
+                    </p>
+
+                    <a class="watch-link"
+                       href="https://www.youtube.com/watch?v=NuEKLWSdsGA&t=674s"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        YouTube дээр үзэх ↗
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+    © 2026 CSNEWS. All rights reserved. 🎄
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // ШИНЭ ЖИЛИЙН COUNTDOWN
+    function updateCountdown() {
+
+        const now = new Date();
+
+        const mongoliaTime = new Date(
+            now.toLocaleString("en-US", {
+                timeZone: "Asia/Ulaanbaatar"
+            })
+        );
+
+        const newYear = new Date(
+            mongoliaTime.getFullYear() + 1,
+            0,
+            1
+        );
+
+        const difference = newYear - mongoliaTime;
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        document.getElementById("countdown").innerHTML =
+            "🎅 Шинэ он хүртэл: " +
+            days + " өдөр " +
+            hours + " цаг " +
+            minutes + " минут " +
+            seconds + " секунд";
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+
+    // ЦАС БУДРУУЛАХ ANIMATION
+    function createSnow() {
+
+        const snow = document.createElement("div");
+
+        snow.className = "snow";
+        snow.innerHTML = "❄";
+
+        snow.style.left =
+            Math.random() * 100 + "vw";
+
+        snow.style.fontSize =
+            (Math.random() * 12 + 8) + "px";
+
+        snow.style.opacity =
+            Math.random();
+
+        snow.style.animationDuration =
+            (Math.random() * 5 + 5) + "s";
+
+        document.body.appendChild(snow);
+
+        setTimeout(function() {
+            snow.remove();
+        }, 10000);
+    }
+
+    setInterval(createSnow, 250);
+
+
+    // VIDEO CARD ХӨДӨЛГӨӨН
+    const cards = document.querySelectorAll(".video-card");
+
+    const observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    cards.forEach(function(card) {
+        observer.observe(card);
+    });
+
+</script>
+
+</body>
+</html>
